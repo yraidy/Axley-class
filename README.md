@@ -3,6 +3,7 @@
 Landing de Axley Class, clases de inglés para niños.
 
 - `index.html`: la página completa, con imágenes, estilos y movimiento incluidos.
+- `video-axley-class.mp4` y `video-portada.jpg`: el video de las actividades. Deben estar junto a `index.html`.
 - `logo/`: el logo en todas sus versiones.
 
 ## Pendiente

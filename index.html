@@ -101,6 +101,18 @@ h1,h2,h3,nav a,.cta{font-family:'Baloo 2',Nunito,'Trebuchet MS',sans-serif}
 </div>
 </section>
 
+<section id="actividades" style="padding: 0 24px clamp(56px, 7vw, 100px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance">Actividades que tu hijo verá en clase</h2>
+<p style="margin: 0; font-size: 20px">Una muestra de los ejercicios que salen en pantalla mientras el profesor explica.</p>
+</div>
+<div class="entra paso" style="flex: 2.3 1 480px; min-width: 0; background: #FF8A1F; padding: clamp(10px, 1.2vw, 16px); border-radius: clamp(28px, 4vw, 48px); box-shadow: inset -7px -9px 14px rgba(130,55,0,.45), inset 7px 9px 14px rgba(255,255,255,.5), 0 22px 38px rgba(60,80,170,.3)">
+<video id="video-clase" src="video-axley-class.mp4" poster="video-portada.jpg" controls muted loop playsinline preload="metadata" aria-label="Video de 25 segundos con ejercicios de colores, números y letras en inglés" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #1746D1; border-radius: clamp(20px, 3vw, 34px)"></video>
+</div>
+</div>
+</section>
+
 <div aria-hidden="true" style="background: #EEF1FF; line-height: 0; margin: -1px 0; position: relative"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" style="display: block; width: 100%; height: clamp(28px, 4vw, 56px);"><path d="M0 34C150 4 300 4 450 30S750 60 900 32 1110 8 1200 26V61H0z" fill="#6B2FB8"></path></svg></div>
 <section id="mini-clase" style="background: #6B2FB8; color: #ffffff; padding: clamp(56px, 7vw, 96px) 24px">
 <div style="max-width: 1200px; margin: 0 auto">
@@ -191,6 +203,12 @@ const mira = new IntersectionObserver(es => es.forEach(e => {
   else if (!e.isIntersecting) e.target.classList.remove('ya');
 }), { threshold: [0, .25] });
 document.querySelectorAll('.entra').forEach(x => mira.observe(x));
+}
+
+// El video empieza sin sonido cuando aparece en pantalla y se pausa al salir
+const video = document.getElementById('video-clase');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver(([e]) => e.isIntersecting ? video.play().catch(() => {}) : video.pause(), { threshold: .4 }).observe(video);
 }
 
 const botones = document.querySelectorAll('.tema');
